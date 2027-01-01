@@ -14,14 +14,14 @@ const input = z.object({
 export type ContactResult = { ok: boolean; error?: string }
 
 async function notify({ name, email, message }: z.infer<typeof input>) {
-  const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASSWORD, SMTP_FROM } = process.env
+  const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASSWORD, SMTP_FROM, CONTACT_TO } = process.env
   if (!SMTP_HOST) return
   const transport = nodemailer.createTransport({
     host: SMTP_HOST, port: Number(SMTP_PORT || 587), secure: SMTP_SECURE === 'true',
     auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASSWORD } : undefined,
     connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000,
   })
-  await transport.sendMail({ from: SMTP_FROM || SMTP_USER, to: site.email, replyTo: { name, address: email }, subject: `Portfolio contact from ${name}`, text: message })
+  await transport.sendMail({ from: SMTP_FROM || SMTP_USER, to: CONTACT_TO || site.email, replyTo: { name, address: email }, subject: `Portfolio contact from ${name}`, text: message })
 }
 
 export async function sendMessage(form: FormData): Promise<ContactResult> {
