@@ -4,7 +4,7 @@ export const site = {
   title: 'Mohamed Abouelsaad — Full Stack Developer',
   description:
     'Portfolio of Mohamed Abouelsaad, a full-stack web and mobile developer specializing in Node.js, React, Next.js, and Flutter.',
-  url: 'https://abouelsaad.cloud',
+  url: 'https://mabouelsaad.dpdns.org',
   email: 'mohamed@abouelsaad.cloud',
   phone: { label: '+2 01555987676', href: 'tel:+201555987676' },
   location: {
