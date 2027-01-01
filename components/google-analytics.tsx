@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 // Only these hostnames are allowed to send data to Google Analytics.
 // This prevents the v0 preview iframe, Vercel preview URLs, and localhost
 // from polluting the production analytics property.
-const ALLOWED_HOSTS = ['abouelsaad.cloud', 'www.abouelsaad.cloud']
+const ALLOWED_HOSTS = ['mabouelsaad.dpdns.org', 'abouelsaad.cloud', 'www.abouelsaad.cloud']
 
 export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
   const [enabled, setEnabled] = useState(false)
